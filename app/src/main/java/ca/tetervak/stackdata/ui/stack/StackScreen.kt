@@ -51,10 +51,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import ca.tetervak.stackdata.R
 import ca.tetervak.stackdata.domain.StackItem
-import ca.tetervak.stackdata.ui.AppViewModelProvider
 import ca.tetervak.stackdata.ui.common.StackDataTopBar
 import ca.tetervak.stackdata.ui.theme.StackDataTheme
 
@@ -62,7 +61,7 @@ import ca.tetervak.stackdata.ui.theme.StackDataTheme
 @Composable
 fun StackScreen(
     modifier: Modifier = Modifier,
-    viewModel: StackViewModel = viewModel(factory = AppViewModelProvider.Factory),
+    viewModel: StackViewModel = hiltViewModel(),
     onHelpButtonClick: () -> Unit = {}
 ){
     val state: State<StackUiState> = viewModel.stackUiState.collectAsState()
